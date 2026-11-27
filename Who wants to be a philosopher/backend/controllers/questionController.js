@@ -65,7 +65,20 @@ async function remove(req, res) {
     }
 }
 
+async function removeAll(req, res) {
+    try {
+        const result = await questionService.deleteAllQuestions(
+            req.userId,
+            req.params.questionSetId
+        );
+        res.status(200).json(result);
+    } catch (error) {
+        res.status(400).json({ message: error.message });
+    }
+}
+
 module.exports = {
+    removeAll,
     create,
     getAll,
     update,

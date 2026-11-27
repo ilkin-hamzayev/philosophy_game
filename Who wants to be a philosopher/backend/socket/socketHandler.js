@@ -151,6 +151,27 @@ function registerSocketHandlers(io) {
     io.on("connection", (socket) => {
         console.log("User connected:", socket.id);
         
+        // Host opens the waiting room: joins the socket room so player-joined events arrive before the game starts.
+        socket.on("host-join-room", async (data, callback) => {
+            try {
+                if (socket.data.role !== "teacher") {
+                    throw new Error("Only teachers can host a room");
+                }
+                const roomCode = data && data.roomCode;
+                const r = await pool.query(
+                    `SELECT id FROM game_sessions WHERE room_code = $1 AND host_id = $2`,
+                    [roomCode, socket.data.userId]
+                );
+                if (r.rows.length === 0) throw new Error("Session not found or unauthorized");
+                socket.join(roomCode);
+                socket.data.sessionId = r.rows[0].id;
+                socket.data.roomCode = roomCode;
+                callback?.({ success: true });
+            } catch (error) {
+                callback?.({ success: false, message: error.message });
+            }
+        });
+
         socket.on("start-game", async (data, callback) => {
             try {
                 if (socket.data.role !== "teacher") {
@@ -161,6 +182,20 @@ function registerSocketHandlers(io) {
 
                 if (!roomCode) {
                     throw new Error("Room code is required");
+                }
+
+                const waiting = await pool.query(`
+                    SELECT COUNT(*)::int AS n
+                    FROM session_players sp
+                    JOIN game_sessions gs ON gs.id = sp.session_id
+                    WHERE gs.room_code = $1
+                    AND gs.host_id = $2
+                    AND sp.is_connected = TRUE
+                    AND sp.socket_id IS NOT NULL
+                `, [roomCode, socket.data.userId]);
+
+                if (waiting.rows[0].n === 0) {
+                    throw new Error("No players have joined yet. Share the room code and wait for at least one player.");
                 }
 
                 const session = await sessionService.startSession(

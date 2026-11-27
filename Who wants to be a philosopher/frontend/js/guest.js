@@ -101,6 +101,10 @@ joinForm.addEventListener("submit", (event) => {
         document.getElementById("displayNickname").textContent =
             response.player.nickname;
 
+        document.getElementById("displayNickname").dataset.playerId =
+            response.player.id;
+        window.currentPlayerId = response.player.id;
+
         showScreen(waitingScreen);
 
         console.log("Successfully joined:", response);
@@ -133,12 +137,12 @@ socket.on("question-started", (data) => {
     if (!question) return;
 
     window.currentPlayerId =
-        document.getElementById("displayNickname").dataset.playerId;
+        document.getElementById("displayNickname").dataset.playerId || window.currentPlayerId;
 
     showScreen(gameScreen);
 
     document.getElementById("questionText").textContent =
-        question.question_text || question.text || "Question";
+        question.content_text || question.question_text || question.text || "Question";
 
     document.getElementById("questionNumber").textContent =
         "QUESTION";

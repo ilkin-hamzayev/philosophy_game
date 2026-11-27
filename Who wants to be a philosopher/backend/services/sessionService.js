@@ -849,9 +849,7 @@ async function validateSessionQuestions(sessionId, client = pool) {
             throw new Error("Every question must have exactly one correct answer");
         }
 
-        if (Number(question.missing_media_count) > 0) {
-            throw new Error("Some required media files have not been uploaded");
-        }
+        // Missing media files no longer block the game: the question is simply shown without its picture.
     }
 
     return true;

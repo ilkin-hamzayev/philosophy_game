@@ -227,4 +227,17 @@ async function deleteQuestion(userId, questionId) {
 }
 
 
-module.exports = { createQuestion, getQuestions, updateQuestion, deleteQuestion };
+async function deleteAllQuestions(userId, questionSetId) {
+    const result = await pool.query(`
+        DELETE FROM questions q
+        USING question_sets qs
+        WHERE q.question_set_id = qs.id
+        AND qs.id = $1
+        AND qs.user_id = $2
+        RETURNING q.id
+    `, [questionSetId, userId]);
+
+    return { success: true, deletedCount: result.rows.length };
+}
+
+module.exports = { createQuestion, getQuestions, updateQuestion, deleteQuestion, deleteAllQuestions };

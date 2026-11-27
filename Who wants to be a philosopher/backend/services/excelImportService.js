@@ -1,23 +1,9 @@
-const readXlsxFile = require("read-excel-file/node");
+const { readXlsxRows } = require("./xlsxReader");
 const pool = require("../config/db");
 
 async function normalizeRows(filePath) {
-    const rx = require("read-excel-file/node");
-    const readFile = rx.default || rx;
-    const cell = v => (v == null ? "" : String(v).trim());
-    const result = await readFile(filePath);
-    // v9 returns [{ sheet, data }] for every sheet; older versions return rows of the first sheet
-    const sheets = Array.isArray(result) && result[0] && !Array.isArray(result[0]) && result[0].data
-        ? result.map(x => x.data)
-        : [result];
-    for (const sheet of sheets) {
-        const rows = (sheet || []).filter(row => row.some(c => cell(c)));
-        if (rows.length >= 2) return rows;
-    }
-    const counts = sheets.map(sh => (sh || []).filter(r => r.some(c => cell(c))).length);
-    throw new Error("Excel file contains no questions (sheets found: " + sheets.length +
-        ", non-empty rows per sheet: " + counts.join(", ") +
-        "). The file needs a header row plus at least one question row.");
+    const rows = await readXlsxRows(filePath);
+    return rows.length >= 2 ? rows : [];
 }
 
 async function parseAndValidateExcel(filePath) {
@@ -42,7 +28,7 @@ async function parseAndValidateExcel(filePath) {
     rows = [["ID", "Question", "Option A", "Option B", "Option C", "Option D", "Correct Answer", "Media Files"]];
     body.forEach((r, i) => {
         const opts = [c.a, c.b, c.c, c.d].map(ix => (ix < 0 ? null : r[ix]));
-        let ans = cell(r[c.ans]).toUpperCase().replace(/^(OPTION|ANSWER|CHOICE)\s*[:\-]?\s*/, "").replace(/[.)]$/, "").trim();
+        let ans = cell(r[c.ans]).toUpperCase();
         if (/^[1-4]$/.test(ans)) ans = "ABCD"[Number(ans) - 1];
         if (!/^[A-D]$/.test(ans)) {
             const hit = opts.findIndex(o => cell(o).toUpperCase() === ans && ans);
