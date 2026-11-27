@@ -55,6 +55,7 @@ createSessionBtn.addEventListener("click", async () => {
     const title = prompt("Enter session title:");
 
     if (!title || !title.trim()) return;
+    if (!document.getElementById("setSelect").value) { sessionMessage.textContent = "Select a question set first (section below)."; return; }
 
     createSessionBtn.disabled = true;
     sessionMessage.textContent = "Creating session...";
@@ -67,7 +68,10 @@ createSessionBtn.addEventListener("click", async () => {
                 "Authorization": `Bearer ${token}`
             },
             body: JSON.stringify({
-                title: title.trim()
+                title: title.trim(),
+                questionSetId: document.getElementById("setSelect").value || undefined,
+                gameMode: gameMode.value,
+                timeLimit: Number(timeLimit.value)
             })
         });
 
@@ -134,21 +138,7 @@ copyCodeBtn.addEventListener("click", async () => {
 });
 
 
-// Game control placeholders
-startGameBtn.addEventListener("click", () => {
-    sessionMessage.textContent =
-        "Start game API has not been connected yet.";
-});
 
-finishGameBtn.addEventListener("click", () => {
-    sessionMessage.textContent =
-        "Finish game API has not been connected yet.";
-});
-
-selectPlayerBtn.addEventListener("click", () => {
-    sessionMessage.textContent =
-        "Player selection socket event has not been connected yet.";
-});
 
 
 
@@ -178,6 +168,9 @@ async function uploadExcel(endpoint) {
     }
 
     const formData = new FormData();
+    const sid = document.getElementById("setSelect").value;
+    if (!sid) throw new Error("Select or create a question set first");
+    formData.append("questionSetId", sid);
     formData.append("excel", selectedExcelFile);
 
     const response = await fetch(endpoint, {

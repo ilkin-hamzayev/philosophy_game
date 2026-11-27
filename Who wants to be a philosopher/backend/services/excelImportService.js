@@ -1,36 +1,55 @@
 const readXlsxFile = require("read-excel-file/node");
 const pool = require("../config/db");
 
+async function normalizeRows(filePath) {
+    const rx = require("read-excel-file/node");
+    const readFile = rx.default || rx;
+    const cell = v => (v == null ? "" : String(v).trim());
+    const result = await readFile(filePath);
+    // v9 returns [{ sheet, data }] for every sheet; older versions return rows of the first sheet
+    const sheets = Array.isArray(result) && result[0] && !Array.isArray(result[0]) && result[0].data
+        ? result.map(x => x.data)
+        : [result];
+    for (const sheet of sheets) {
+        const rows = (sheet || []).filter(row => row.some(c => cell(c)));
+        if (rows.length >= 2) return rows;
+    }
+    const counts = sheets.map(sh => (sh || []).filter(r => r.some(c => cell(c))).length);
+    throw new Error("Excel file contains no questions (sheets found: " + sheets.length +
+        ", non-empty rows per sheet: " + counts.join(", ") +
+        "). The file needs a header row plus at least one question row.");
+}
+
 async function parseAndValidateExcel(filePath) {
-    const rows = await readXlsxFile(filePath);
+    const cell = v => (v == null ? "" : String(v).trim());
+    let rows = await normalizeRows(filePath);
+    if (rows.length < 2) throw new Error("Excel file contains no questions");
 
-    if (rows.length < 2) {
-        throw new Error("Excel file contains no questions");
-    }
+    let h = rows.findIndex(r => r.some(c => /^questions?$/i.test(cell(c))));
+    if (h < 0) h = 0;
+    const hdr = rows[h].map(c => cell(c).toLowerCase());
+    const find = (...n) => hdr.findIndex(x => n.includes(x));
+    let c = {
+        q: find("question", "questions"), a: find("option a", "a"), b: find("option b", "b"),
+        c: find("option c", "c"), d: find("option d", "d"),
+        ans: find("correct answer", "correct", "answer"), m: find("media files", "media", "media file")
+    };
+    if (c.q < 0 || c.a < 0 || c.b < 0 || c.ans < 0) c = { q: 1, a: 2, b: 3, c: 4, d: 5, ans: 6, m: 7 };
 
-    const expectedHeaders = [
-        "ID",
-        "Question",
-        "Option A",
-        "Option B",
-        "Option C",
-        "Option D",
-        "Correct Answer",
-        "Media Files"
-    ];
+    const body = rows.slice(h + 1).filter(r => r.some(x => cell(x)));
+    if (!body.length) throw new Error("Excel file contains no questions");
 
-    const headers = rows[0].map(value =>
-        String(value ?? "").trim()
-    );
-
-    if (
-        headers.length !== expectedHeaders.length ||
-        !expectedHeaders.every((header, index) =>
-            headers[index] === header
-        )
-    ) {
-        throw new Error("Invalid Excel column structure");
-    }
+    rows = [["ID", "Question", "Option A", "Option B", "Option C", "Option D", "Correct Answer", "Media Files"]];
+    body.forEach((r, i) => {
+        const opts = [c.a, c.b, c.c, c.d].map(ix => (ix < 0 ? null : r[ix]));
+        let ans = cell(r[c.ans]).toUpperCase().replace(/^(OPTION|ANSWER|CHOICE)\s*[:\-]?\s*/, "").replace(/[.)]$/, "").trim();
+        if (/^[1-4]$/.test(ans)) ans = "ABCD"[Number(ans) - 1];
+        if (!/^[A-D]$/.test(ans)) {
+            const hit = opts.findIndex(o => cell(o).toUpperCase() === ans && ans);
+            if (hit >= 0) ans = "ABCD"[hit];
+        }
+        rows.push([i + 1, r[c.q], ...opts, ans, c.m < 0 ? null : r[c.m]]);
+    });
 
     const questions = [];
 

@@ -216,6 +216,40 @@
 
 
 
+            <section class="dashboard-section" id="questionSetSection">
+              <h2>QUESTION SETS</h2>
+              <p>Choose the set your game will use, or create a new one.</p>
+              <select id="setSelect"></select>
+              <div style="margin-top:8px">
+                <input id="newSetTitle" placeholder="New set name">
+                <button id="createSetBtn" type="button">CREATE SET</button>
+              </div>
+              <p id="setMessage"></p>
+              <div id="setQuestions"></div>
+
+              <h3 style="margin-top:18px">ADD QUESTION MANUALLY</h3>
+              <textarea id="mqText" rows="2" placeholder="Question text" style="width:100%"></textarea>
+              <input id="mqA" placeholder="Option A"> <input id="mqB" placeholder="Option B">
+              <input id="mqC" placeholder="Option C (optional)"> <input id="mqD" placeholder="Option D (optional)">
+              <select id="mqCorrect"><option>A</option><option>B</option><option>C</option><option>D</option></select>
+              <button id="addQuestionBtn" type="button">ADD QUESTION</button>
+              <p id="mqMessage"></p>
+
+              <h3 style="margin-top:18px">UPLOAD MEDIA (images / audio / video)</h3>
+              <p>File names must match the "Media Files" column of your Excel.</p>
+              <input type="file" id="mediaFiles" multiple accept="image/*,audio/*,video/*">
+              <button id="uploadMediaBtn" type="button">UPLOAD MEDIA</button>
+              <p id="mediaMessage"></p>
+            </section>
+
+            <section class="dashboard-section" id="liveSection">
+              <h2>PLAYERS &amp; LIVE LOG</h2>
+              <div id="playersList"><em>Start the game to see players.</em></div>
+              <div id="hostLog" style="max-height:180px;overflow:auto;margin-top:10px"></div>
+            </section>
+
+            <style>.qrow{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #333}#questionSetSection input,#questionSetSection select,#questionSetSection textarea{margin:3px 0;padding:6px}</style>
+
             <section class="dashboard-section" id="questionUploadSection">
               <h2>QUESTION BANK</h2>
 
@@ -244,7 +278,9 @@
     </main>
 
     <script src="/socket.io/socket.io.js"></script>
+    <script src="js/sounds.js"></script>
     <script src="js/host.js"></script>
+    <script src="js/host-extra.js"></script>
 
 </body>
 </html>

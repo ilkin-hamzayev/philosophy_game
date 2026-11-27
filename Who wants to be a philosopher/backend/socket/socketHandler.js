@@ -9,6 +9,7 @@ function registerSocketHandlers(io) {
         const oldTimer = activeTimers.get(attemptId);
 
         if (oldTimer) clearTimeout(oldTimer);
+        io.to(roomCode).emit("question-timer", { timeLimit });
 
         const timer = setTimeout(async () => {
             try {

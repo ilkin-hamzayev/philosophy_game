@@ -933,6 +933,35 @@ async function useLifeline(attemptId, playerId, lifelineType) {
             result.removedOptionIds = wrongOptions.rows.map(row => row.id);
         }
 
+
+        if (lifelineType === "ask_audience" || lifelineType === "phone_a_friend") {
+            const qr = await client.query(`
+                SELECT id FROM session_questions
+                WHERE session_id = $1 AND display_order = $2
+            `, [attempt.session_id, attempt.current_question_order]);
+            const opts = (await client.query(`
+                SELECT id, is_correct FROM session_answer_options
+                WHERE session_question_id = $1
+            `, [qr.rows[0]?.id])).rows;
+            const correct = opts.find(o => o.is_correct);
+            const wrong = opts.filter(o => !o.is_correct);
+            if (lifelineType === "ask_audience") {
+                let left = 100 - (45 + Math.floor(Math.random() * 36));
+                const poll = {};
+                poll[correct.id] = 100 - left;
+                wrong.forEach((o, i) => {
+                    const share = i === wrong.length - 1 ? left : Math.floor(Math.random() * (left + 1));
+                    poll[o.id] = share; left -= share;
+                });
+                result.audience = poll;
+            } else {
+                const right = Math.random() < 0.75;
+                const pick = right ? correct : wrong[Math.floor(Math.random() * wrong.length)];
+                result.friendOptionId = pick.id;
+                result.friendConfidence = right ? 70 + Math.floor(Math.random() * 25) : 40 + Math.floor(Math.random() * 20);
+            }
+        }
+
         await client.query("COMMIT");
 
         return {
