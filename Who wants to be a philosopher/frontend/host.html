@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Classroom Control | Philosopher</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/host.css">
+</head>
+
+<body>
+
+    <div class="background"></div>
+    <div class="background-overlay"></div>
+
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">Φ</span>
+            <span>PHILOSOPHER</span>
+        </a>
+
+        <div class="teacher-info">
+            <div class="teacher-avatar">T</div>
+
+            <div class="teacher-details">
+                <span class="teacher-label">TEACHER</span>
+                <strong id="teacherName">Teacher</strong>
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                LOG OUT
+            </button>
+        </div>
+    </header>
+
+
+    <main class="dashboard">
+
+        <section class="page-heading">
+            <p class="eyebrow">THE JOURNEY OF KNOWLEDGE</p>
+            <h1>CLASSROOM <span>CONTROL</span></h1>
+            <p>Prepare your classroom and challenge your students.</p>
+        </section>
+
+
+        <div class="dashboard-grid">
+
+
+            <section class="panel settings-panel">
+
+                <div class="panel-heading">
+                    <span class="panel-number">01</span>
+
+                    <div>
+                        <h2>GAME SETTINGS</h2>
+                        <p>Configure your classroom session</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="gameMode">PLAYER SELECTION MODE</label>
+
+                    <select id="gameMode">
+                        <option value="queue">Queue</option>
+                        <option value="random">Random</option>
+                        <option value="host">Host Selection</option>
+                    </select>
+
+                    <small>
+                        Choose how the next active player will be selected.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="timeLimit">QUESTION TIME LIMIT</label>
+
+                    <select id="timeLimit">
+                        <option value="15">15 seconds</option>
+                        <option value="30" selected>30 seconds</option>
+                        <option value="45">45 seconds</option>
+                        <option value="60">60 seconds</option>
+                        <option value="90">90 seconds</option>
+                    </select>
+                </div>
+
+                <button id="createSessionBtn" class="primary-btn">
+                    CREATE SESSION
+                </button>
+
+                <p id="sessionMessage" class="status-message">
+                    No active session.
+                </p>
+
+            </section>
+
+
+
+            <section class="panel room-panel">
+
+                <div class="panel-heading">
+                    <span class="panel-number">02</span>
+
+                    <div>
+                        <h2>CLASSROOM</h2>
+                        <p>Your session information</p>
+                    </div>
+                </div>
+
+                <div class="room-code-area">
+                    <span class="section-label">ROOM CODE</span>
+
+                    <h3 id="roomCode">------</h3>
+
+                    <button id="copyCodeBtn" class="secondary-btn" disabled>
+                        COPY CODE
+                    </button>
+                </div>
+
+                <div class="room-stats">
+                    <div class="stat">
+                        <span id="playerCount">0</span>
+                        <small>PLAYERS</small>
+                    </div>
+
+                    <div class="stat">
+                        <span id="roomStatus">Not created</span>
+                        <small>STATUS</small>
+                    </div>
+                </div>
+
+                <div class="player-list-heading">
+                    <h3>PARTICIPANTS</h3>
+                    <span id="participantCount">0 joined</span>
+                </div>
+
+                <div id="playerList" class="player-list">
+                    <p class="empty-state">
+                        Participants will appear here.
+                    </p>
+                </div>
+
+            </section>
+
+
+
+            <section class="panel game-panel">
+
+                <div class="panel-heading">
+                    <span class="panel-number">03</span>
+
+                    <div>
+                        <h2>GAME CONTROL</h2>
+                        <p>Manage your live game</p>
+                    </div>
+                </div>
+
+                <div class="game-status">
+                    <span class="status-dot"></span>
+                    <span id="gameStatus">Waiting for session</span>
+                </div>
+
+                <div class="game-actions">
+
+                    <button id="startGameBtn" class="primary-btn" disabled>
+                        START GAME
+                    </button>
+
+                    <button id="finishGameBtn" class="danger-btn" disabled>
+                        FINISH GAME
+                    </button>
+
+                </div>
+
+                <p class="control-description">
+                    Once the session is created, you will be able to start
+                    and manage the classroom game.
+                </p>
+
+            </section>
+
+
+
+            <section class="panel active-player-panel">
+
+                <div class="panel-heading">
+                    <span class="panel-number">04</span>
+
+                    <div>
+                        <h2>ACTIVE PLAYER</h2>
+                        <p>Current player information</p>
+                    </div>
+                </div>
+
+                <div class="active-player-display">
+                    <div class="player-symbol">♙</div>
+
+                    <h3 id="activePlayerName">No active player</h3>
+
+                    <p id="activePlayerStatus">
+                        Waiting for the game to start.
+                    </p>
+                </div>
+
+                <button id="selectPlayerBtn" class="secondary-btn" disabled>
+                    SELECT NEXT PLAYER
+                </button>
+
+            </section>
+
+
+
+            <section class="dashboard-section" id="questionUploadSection">
+              <h2>QUESTION BANK</h2>
+
+              <p>Upload questions from an Excel file (.xlsx).</p>
+
+              <input
+                  type="file"
+                  id="excelFile"
+                  accept=".xlsx"
+              >
+
+              <button id="previewExcelBtn">
+                  PREVIEW QUESTIONS
+              </button>
+
+              <button id="importExcelBtn" disabled>
+                  IMPORT QUESTIONS
+              </button>
+
+              <p id="uploadMessage"></p>
+
+              <pre id="excelPreview"></pre>
+          </section>
+        </div>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/host.js"></script>
+
+</body>
+</html>

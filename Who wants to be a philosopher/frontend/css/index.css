@@ -1,0 +1,169 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cinzel', serif;
+    overflow: hidden;
+}
+
+.landing-page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 7%;
+}
+
+
+.background {
+    position: absolute;
+    inset: 0;
+
+    background-image: url("../assets/bg-philosophy.jpg");
+    background-size: cover;
+    background-position: center;
+    background-position: center 5%;
+    background-repeat: no-repeat;
+
+    transform: scale(1.02);
+
+    transition:
+        transform 1.2s ease,
+        filter 1.2s ease;
+}
+
+
+.background-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(25, 20, 14, 0.15) 0%,
+        transparent 65%
+    );
+
+    transition: background 1.2s ease;
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(520px, 48%);
+
+    text-align: left;
+    color: #f5dfb3;
+
+    animation: appear 1.5s ease both;
+}
+
+
+.eyebrow {
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-bottom: 28px;
+}
+
+
+h1 {
+    font-size: clamp(30px, 4vw, 58px);
+    font-weight: 500;
+    line-height: 1.35;
+
+    text-shadow: 2px 3px 12px rgba(0, 0, 0, 0.55);
+}
+
+h1 span {
+    display: block;
+
+    font-size: 1.25em;
+    font-weight: 700;
+
+    color: #f8d99e;
+}
+
+
+.hero-description {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.7;
+
+    margin: 28px 0 35px;
+
+    color: #fff0d5;
+}
+
+
+.hero-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.hero-actions button {
+    padding: 18px 28px;
+
+    border: 1px solid #d8b77c;
+    background: rgba(40, 29, 18, 0.55);
+
+    color: #f5dfb3;
+
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.hero-actions button:hover {
+    background: #d8b77c;
+    color: #241b12;
+
+    transform: translateY(-3px);
+}
+
+/* Entrance animation */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+    .landing-page {
+        justify-content: center;
+        padding: 25px;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 480px;
+    }
+
+    .background-overlay {
+        background: rgba(25, 20, 14, 0.35);
+    }
+}

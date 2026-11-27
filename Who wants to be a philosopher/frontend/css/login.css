@@ -1,0 +1,227 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #17120d;
+}
+
+.login-page {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.background {
+    position: absolute;
+    inset: 0;
+
+    background-image: url("../assets/bg-philosophy.jpg");
+    background-size: cover;
+    background-position: center;
+
+    filter: blur(2px);
+    transform: scale(1.04);
+}
+
+.background-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(15, 11, 7, 0.72);
+}
+
+.back-link {
+    position: absolute;
+    top: 35px;
+    left: 45px;
+
+    z-index: 2;
+
+    color: #d9c39b;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #fff0ce;
+}
+
+.login-container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 440px;
+
+    padding: 48px 42px;
+
+    background: rgba(30, 23, 16, 0.88);
+    border: 1px solid rgba(213, 178, 117, 0.45);
+
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.5);
+
+    animation: appear 0.8s ease both;
+}
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.eyebrow {
+    color: #b99a69;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    color: #f0dfbd;
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+h1 span {
+    display: block;
+    color: #d8b77c;
+    font-weight: 700;
+}
+
+.description {
+    color: #bdb2a1;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    color: #d8c29c;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px 14px;
+
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(216, 183, 124, 0.35);
+    outline: none;
+
+    color: #fff0d5;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+
+    transition: border 0.3s ease, background 0.3s ease;
+}
+
+.form-group input::placeholder {
+    color: #82796d;
+}
+
+.form-group input:focus {
+    border-color: #d8b77c;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+#loginButton {
+    width: 100%;
+    padding: 16px;
+
+    margin-top: 8px;
+
+    background: #c5a36c;
+    border: 1px solid #dfc18c;
+
+    color: #21180e;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#loginButton:hover {
+    background: #e0c18a;
+    transform: translateY(-2px);
+}
+
+#loginButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.error-message {
+    min-height: 18px;
+    margin-bottom: 8px;
+    color: #e58b7e;
+    font-size: 12px;
+    text-align: center;
+}
+
+.footer-text {
+    color: #817567;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-top: 35px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+    .login-page {
+        padding: 20px;
+    }
+
+    .login-container {
+        padding: 38px 25px;
+    }
+
+    .back-link {
+        top: 18px;
+        left: 20px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+}

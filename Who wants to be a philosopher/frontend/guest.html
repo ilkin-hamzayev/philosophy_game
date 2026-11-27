@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Game</title>
+    <link rel="stylesheet" href="css/guest.css">
+</head>
+<body>
+
+    <main class="guest-container">
+
+        <!-- JOIN SCREEN -->
+        <section id="joinScreen" class="panel">
+            <div class="logo">THE QUIZ ROOM</div>
+
+            <h1>ENTER THE GAME</h1>
+            <p class="subtitle">Join your classroom challenge</p>
+
+            <form id="joinForm">
+
+                <label for="roomCode">ROOM CODE</label>
+                <input
+                    type="text"
+                    id="roomCode"
+                    placeholder="Enter 6-character code"
+                    maxlength="6"
+                    required
+                    autocomplete="off"
+                >
+
+                <label for="nickname">YOUR NICKNAME</label>
+                <input
+                    type="text"
+                    id="nickname"
+                    placeholder="Enter your nickname"
+                    maxlength="30"
+                    required
+                    autocomplete="off"
+                >
+
+                <button type="submit" id="joinBtn">
+                    JOIN GAME
+                </button>
+
+                <p id="joinMessage" class="message"></p>
+
+            </form>
+        </section>
+
+
+        <!-- WAITING SCREEN -->
+        <section id="waitingScreen" class="panel hidden">
+
+            <div class="logo">THE QUIZ ROOM</div>
+
+            <h1>YOU ARE IN!</h1>
+
+            <p class="subtitle">
+                Waiting for the host to start the game...
+            </p>
+
+            <div class="room-info">
+                <span>ROOM CODE</span>
+                <strong id="displayRoomCode">------</strong>
+            </div>
+
+            <div class="player-info">
+                <span>PLAYER</span>
+                <strong id="displayNickname">Player</strong>
+            </div>
+
+            <div class="waiting-animation">
+                <div class="loader"></div>
+            </div>
+
+            <p class="waiting-text">Waiting for the game to begin</p>
+
+            <p id="waitingMessage" class="message"></p>
+
+        </section>
+
+
+        <!-- QUESTION SCREEN -->
+        <section id="gameScreen" class="panel hidden">
+
+            <div class="game-header">
+                <span id="questionNumber">QUESTION 1</span>
+                <span id="timer">--</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+
+            <h2 id="questionText">Question text</h2>
+
+            <div id="optionsContainer" class="options-grid"></div>
+
+            <p id="answerMessage" class="message"></p>
+
+        </section>
+
+
+        <!-- ANSWER RESULT SCREEN -->
+        <section id="resultScreen" class="panel hidden">
+
+            <div class="logo">THE QUIZ ROOM</div>
+
+            <h1 id="resultTitle">ANSWER SUBMITTED</h1>
+
+            <p id="resultText" class="subtitle">
+                Your answer has been submitted.
+            </p>
+
+            <div class="waiting-animation">
+                <div class="loader"></div>
+            </div>
+
+            <p class="waiting-text">
+                Waiting for the next question...
+            </p>
+
+        </section>
+
+
+        <!-- FINISHED SCREEN -->
+        <section id="finishedScreen" class="panel hidden">
+
+            <div class="logo">THE QUIZ ROOM</div>
+
+            <h1>GAME FINISHED</h1>
+
+            <p class="subtitle">
+                Thank you for participating!
+            </p>
+
+            <button onclick="location.reload()">
+                BACK TO JOIN
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/guest.js"></script>
+
+</body>
+</html>
